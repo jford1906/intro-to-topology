@@ -1,0 +1,8 @@
+WARNING : Using CLI version 2.29.2 but project's `requirements.txt`
+WARNING : is configured to use 1.4.0. Consider either installing
+WARNING : CLI version 1.4.0 or running `pretext update`
+WARNING : to update `requirements.txt` and other managed files to match 2.29.2.
+INFO    : Found PreTeXt web server at localhost:8128
+INFO    : Server is already available at https://organic-giggle-px9x7qggwjfrgqp-8128.app.github.dev
+INFO    : Now opening browser for target `web` at https://organic-giggle-px9x7qggwjfrgqp-8128.app.github.dev/output/web
+INFO    : 
