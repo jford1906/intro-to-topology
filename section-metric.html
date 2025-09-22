@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Metric Spaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "_static/pretext/js/lib"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="article">
+<script src="_static/pretext/js/lib/jquery.min.js"></script><script src="_static/pretext/js/lib/jquery.sticky.js"></script><script src="_static/pretext/js/lib/jquery.espy.min.js"></script><script src="_static/pretext/js/pretext.js"></script><script src="_static/pretext/js/pretext_add_on.js?x=1"></script><script src="_static/pretext/js/user_preferences.js"></script><!--** eBookCongig is necessary to configure interactive       **-->
+<!--** Runestone components to run locally in reader's browser **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.isInstructor = false;
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.readings = null;
+eBookConfig.activities = null;
+eBookConfig.downloadsEnabled = false;
+eBookConfig.allow_pairs = false;
+eBookConfig.enableScratchAC = false;
+eBookConfig.build_info = "";
+eBookConfig.python3 = null;
+eBookConfig.runestone_version = '7.9.10';
+eBookConfig.jobehost = '';
+eBookConfig.proxyuri_runs = '';
+eBookConfig.proxyuri_files = '';
+eBookConfig.enable_chatcodes =  false;
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.fea5c754ab3e056b.bundle.js"></script><script src="_static/prefix-723.3e6434f80549315a.bundle.js"></script><script src="_static/prefix-runestone.b37c97cbe7a5455b.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-723.3bccd435914aa0ff.css">
+<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.8141ae22fd347e48.css">
+<script src="_static/pretext/js/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/pretext_search.js"></script><script src="_static/pretext/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext article ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner"><div class="title-container">
+<h1 class="heading"><a href="intro-to-topology.html"><span class="title">Intro to Topology</span></a></h1>
+<p class="byline">Steven Clontz</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"><button id="light-dark-button" class="light-dark-button button" title="Dark Mode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span class="name">Dark Mode</span></button></span><span class="treebuttons"><a class="previous-button button" href="section-separation.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="intro-to-topology.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="section-compact.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\tuple}[1]{\langle #1 \rangle}
+\newcommand{\mb}{\mathbb}
+\newcommand{\mc}{\mathcal}
+\newcommand{\cl}{\operatorname{cl}}
+\renewcommand{\int}{\operatorname{int}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\bd}{\operatorname{bd}}
+\newcommand{\glb}{\operatorname{glb}}
+\newcommand{\lub}{\operatorname{lub}}
+\newcommand{\setBuilder}[2]{\left\{#1:#2\right\}}
+\newcommand{\setB}{\setBuilder}
+\newcommand{\setList}[1]{\left\{#1\right\}}
+\newcommand{\setL}{\setList}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth1 focused" data-preexpanded-levels="0" data-max-levels="1"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="intro-to-topology-2.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-abstract"><div class="toc-title-box"><a href="intro-to-topology-2.html#intro-to-topology-2-3" class="internal"><span class="title">Abstract</span></a></div></li>
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="front-colophon.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="intro-to-topology-2-5.html" class="internal"><span class="title">Preface</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="section-surfaces.html" class="internal"><span class="title">Motivation: Curves and Surfaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-topological-spaces.html" class="internal"><span class="codenumber">1</span> <span class="title">Topological Spaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-basis-density.html" class="internal"><span class="codenumber">2</span> <span class="title">Basis, Density, and Size</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-continuity.html" class="internal"><span class="codenumber">3</span> <span class="title">Continuity &amp; Homeomorphisms</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-separation.html" class="internal"><span class="codenumber">4</span> <span class="title">Separation</span></a></div></li>
+<li class="toc-item toc-section active"><div class="toc-title-box"><a href="section-metric.html" class="internal"><span class="codenumber">5</span> <span class="title">Metric Spaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-compact.html" class="internal"><span class="codenumber">6</span> <span class="title">Compactness</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-connected.html" class="internal"><span class="codenumber">7</span> <span class="title">Connectedness</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-product.html" class="internal"><span class="codenumber">8</span> <span class="title">Product Spaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-quotient.html" class="internal"><span class="codenumber">9</span> <span class="title">Quotient Spaces</span></a></div></li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="intro-to-topology-13.html" class="internal"><span class="title">Back Matter</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-appendix"><div class="toc-title-box"><a href="assumed.html" class="internal"><span class="codenumber">A</span> <span class="title">Assumptions</span></a></div></li></ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="section-metric"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Metric Spaces</span>
+</h2>
+<article class="definition definition-like" id="section-metric-2"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-2-1">Let <span class="process-math">\(d:X^2\to[0,\infty)\)</span> be a function satisfying the following for all <span class="process-math">\(x,y,z\in X\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-metric-2-2">
+<li id="section-metric-2-2-1">
+<div class="para" id="p-derived-section-metric-2-2-1">
+<span class="process-math">\(d(x,y)=0\)</span> if and only if <span class="process-math">\(x=y\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#section-metric-2-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="section-metric-2-2-2">
+<div class="para" id="p-derived-section-metric-2-2-2"><span class="process-math">\(\displaystyle d(x,y)=d(y,x)\)</span></div>
+<div class="autopermalink" data-description="Item 2"><a href="#section-metric-2-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="section-metric-2-2-3">
+<div class="para" id="p-derived-section-metric-2-2-3"><span class="process-math">\(\displaystyle d(x,z)\leq d(x,y)+d(y,z)\)</span></div>
+<div class="autopermalink" data-description="Item 3"><a href="#section-metric-2-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="para logical" id="section-metric-2-3">
+<div class="para">Then <span class="process-math">\(d\)</span> is said to be a <dfn class="terminology">metric</dfn> on the set <span class="process-math">\(X\text{,}\)</span> and</div>
+<div class="displaymath process-math">
+\begin{equation*}
+B_r(x)=\setBuilder{y\in X}{d(x,y)\lt r}
+\end{equation*}
+</div>
+<div class="para">is said to be a <dfn class="terminology">metric ball around <span class="process-math">\(x\)</span></dfn>.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.1"><a href="#section-metric-2" title="Copy heading and permalink for Definition 5.1" aria-label="Copy heading and permalink for Definition 5.1">🔗</a></div></article><article class="exercise exercise-like" id="section-metric-3"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Examples of metrics.</span>
+</h3>
+<div class="para" id="section-metric-3-2">Verify that each of the following is a metric.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-metric-3-3">
+<li id="section-metric-3-3-1">
+<div class="para" id="p-derived-section-metric-3-3-1">
+<span class="process-math">\(d(x,y)=1\)</span> for all distinct <span class="process-math">\(x,y\in X\text{,}\)</span> and <span class="process-math">\(d(x,x)=0\)</span>
+</div>
+<div class="autopermalink" data-description="Item 5.2.1"><a href="#section-metric-3-3-1" title="Copy heading and permalink for Item 5.2.1" aria-label="Copy heading and permalink for Item 5.2.1">🔗</a></div>
+</li>
+<li id="section-metric-3-3-2">
+<div class="para" id="p-derived-section-metric-3-3-2">
+<span class="process-math">\(d(x,y)=|y-x|\)</span> for all <span class="process-math">\(x,y\in\mb R\)</span>
+</div>
+<div class="autopermalink" data-description="Item 5.2.2"><a href="#section-metric-3-3-2" title="Copy heading and permalink for Item 5.2.2" aria-label="Copy heading and permalink for Item 5.2.2">🔗</a></div>
+</li>
+<li id="section-metric-3-3-3">
+<div class="para" id="p-derived-section-metric-3-3-3">
+<span class="process-math">\(d(\tuple{x_0,y_0},\tuple{x_1,y_1})=\sqrt{(y_1-y_0)^2+(x_1-x_0)^2}\)</span> for all <span class="process-math">\(\tuple{x_0,x_1},\tuple{y_0,y_1}\in\mb R^2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 5.2.3"><a href="#section-metric-3-3-3" title="Copy heading and permalink for Item 5.2.3" aria-label="Copy heading and permalink for Item 5.2.3">🔗</a></div>
+</li>
+<li id="section-metric-3-3-4">
+<div class="para" id="p-derived-section-metric-3-3-4">
+<span class="process-math">\(d(\tuple{x_0,y_0},\tuple{x_1,y_1})=|y_1-y_0|+|x_1-x_0|\)</span> for all <span class="process-math">\(\tuple{x_0,x_1},\tuple{y_0,y_1}\in\mb R^2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 5.2.4"><a href="#section-metric-3-3-4" title="Copy heading and permalink for Item 5.2.4" aria-label="Copy heading and permalink for Item 5.2.4">🔗</a></div>
+</li>
+<li id="section-metric-3-3-5">
+<div class="para" id="p-derived-section-metric-3-3-5">
+<span class="process-math">\(d(\tuple{x_0,y_0},\tuple{x_1,y_1})=\max\setList{|y_1-y_0|,|x_1-x_0|}\)</span> for all <span class="process-math">\(\tuple{x_0,x_1},\tuple{y_0,y_1}\in\mb R^2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 5.2.5"><a href="#section-metric-3-3-5" title="Copy heading and permalink for Item 5.2.5" aria-label="Copy heading and permalink for Item 5.2.5">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Checkpoint 5.2: Examples of metrics"><a href="#section-metric-3" title="Copy heading and permalink for Checkpoint 5.2: Examples of metrics" aria-label="Copy heading and permalink for Checkpoint 5.2: Examples of metrics">🔗</a></div></article><article class="theorem theorem-like" id="metric-basis"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para logical" id="metric-basis-1">
+<div class="para">Let <span class="process-math">\(d\)</span> be a metric on a set <span class="process-math">\(X\text{.}\)</span> Then</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\mc B=\setBuilder{B_r(x)}{x\in X,r&gt;0}
+\end{equation*}
+</div>
+<div class="para">is a basis for a topology on <span class="process-math">\(X\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#metric-basis-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.3"><a href="#metric-basis" title="Copy heading and permalink for Theorem 5.3" aria-label="Copy heading and permalink for Theorem 5.3">🔗</a></div></article><article class="definition definition-like" id="section-metric-5"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-5-1">The topology generated by the basis given in <a href="section-metric.html#metric-basis" class="xref" data-knowl="./knowl/xref/metric-basis.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 5.3">Theorem 5.3</a> is called the <dfn class="terminology">topology generated by the metric</dfn>.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="section-metric-5-2">A given topology is said to be <dfn class="terminology">metrizable</dfn> if there exists some metric that generates it. Two metrics are said to be <dfn class="terminology">topologically equivalent</dfn> if they generate the same topology.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.4"><a href="#section-metric-5" title="Copy heading and permalink for Definition 5.4" aria-label="Copy heading and permalink for Definition 5.4">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-6"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-6-1">Every discrete space is metrizable.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.5"><a href="#section-metric-6" title="Copy heading and permalink for Proposition 5.5" aria-label="Copy heading and permalink for Proposition 5.5">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-7"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-7-1">Every metrizable space is <span class="process-math">\(T_4\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.6"><a href="#section-metric-7" title="Copy heading and permalink for Theorem 5.6" aria-label="Copy heading and permalink for Theorem 5.6">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-8"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-8-1">Let <span class="process-math">\(B_{r}(x),B_{r}'(x)\)</span> be the metric balls around <span class="process-math">\(x\)</span> given by two metrics <span class="process-math">\(d,d'\)</span> respectively. Then <span class="process-math">\(d,d'\)</span> are topologically equivalent if and only if for all <span class="process-math">\(x\in X\)</span> and <span class="process-math">\(\epsilon\gt 0\text{,}\)</span> there exists <span class="process-math">\(\delta\gt 0\)</span> such that <span class="process-math">\(B_{\delta}(x)\subseteq B_{\epsilon}'(x)\)</span> and <span class="process-math">\(B_{\delta}(x)'\subseteq B_{\epsilon}(x)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-8-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.7"><a href="#section-metric-8" title="Copy heading and permalink for Theorem 5.7" aria-label="Copy heading and permalink for Theorem 5.7">🔗</a></div></article><article class="definition definition-like" id="section-metric-9"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-9-1">For <span class="process-math">\(\vec x=\tuple{x_0,\dots,x_{n-1}}\in\mb R^n\text{,}\)</span> let <span class="process-math">\(\vec x(i)=x_i\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-9-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.8"><a href="#section-metric-9" title="Copy heading and permalink for Definition 5.8" aria-label="Copy heading and permalink for Definition 5.8">🔗</a></div></article><article class="theorem theorem-like" id="euclidean-metrics"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="euclidean-metrics-1">The following metrics on <span class="process-math">\(\mb R^n\)</span> are topologically equivalent.<div class="autopermalink" data-description="Paragraph"><a href="#euclidean-metrics-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="euclidean-metrics-2">
+<li id="euclidean-metrics-2-1">
+<div class="para" id="p-derived-euclidean-metrics-2-1"><span class="process-math">\(\displaystyle d(\vec x,\vec y)=\sqrt{\sum_{0\leq i\lt n}(\vec y(i)-\vec x(i))^2}\)</span></div>
+<div class="autopermalink" data-description="Item 1"><a href="#euclidean-metrics-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="euclidean-metrics-2-2">
+<div class="para" id="p-derived-euclidean-metrics-2-2"><span class="process-math">\(\displaystyle d(\vec x,\vec y)=\sum_{0\leq i\lt n}|\vec y(i)-\vec x(i)|\)</span></div>
+<div class="autopermalink" data-description="Item 2"><a href="#euclidean-metrics-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="euclidean-metrics-2-3">
+<div class="para" id="p-derived-euclidean-metrics-2-3"><span class="process-math">\(\displaystyle d(\vec x,\vec y)=\max\setBuilder{|\vec y(i)-\vec x(i)|}{0\leq i\lt n}\)</span></div>
+<div class="autopermalink" data-description="Item 3"><a href="#euclidean-metrics-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Theorem 5.9"><a href="#euclidean-metrics" title="Copy heading and permalink for Theorem 5.9" aria-label="Copy heading and permalink for Theorem 5.9">🔗</a></div></article><article class="definition definition-like" id="euclidean-metric-topology"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.10</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="euclidean-metric-topology-1">The topology generated by the metrics given in <a href="section-metric.html#euclidean-metrics" class="xref" data-knowl="./knowl/xref/euclidean-metrics.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 5.9">Theorem 5.9</a> is called the <dfn class="terminology">Euclidean topology</dfn> on <span class="process-math">\(\mb R^n\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#euclidean-metric-topology-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.10"><a href="#euclidean-metric-topology" title="Copy heading and permalink for Definition 5.10" aria-label="Copy heading and permalink for Definition 5.10">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-12"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.11</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-12-1">The Euclidean topology defined for <span class="process-math">\(\mb R^1\)</span> in <a href="section-metric.html#euclidean-metric-topology" class="xref" data-knowl="./knowl/xref/euclidean-metric-topology.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 5.10">Definition 5.10</a> is the same as the Euclidean topology given for <span class="process-math">\(\mb R\)</span> in <a href="section-topological-spaces.html#euclidean-open-sets" class="xref" data-knowl="./knowl/xref/euclidean-open-sets.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 1.4">Definition 1.4</a>.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-12-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.11"><a href="#section-metric-12" title="Copy heading and permalink for Proposition 5.11" aria-label="Copy heading and permalink for Proposition 5.11">🔗</a></div></article><article class="definition definition-like" id="section-metric-13"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.12</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-13-1">A <dfn class="terminology">local basis at a point <span class="process-math">\(x\)</span></dfn> is a collection of open sets <span class="process-math">\(\mc B_x\)</span> such that for every neighborhood <span class="process-math">\(U\)</span> of <span class="process-math">\(x\text{,}\)</span> there exists <span class="process-math">\(B\in\mc B_x\)</span> such that <span class="process-math">\(x\in B_x\subseteq U\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-13-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.12"><a href="#section-metric-13" title="Copy heading and permalink for Definition 5.12" aria-label="Copy heading and permalink for Definition 5.12">🔗</a></div></article><article class="definition definition-like" id="section-metric-14"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-14-1">A space is said to have <dfn class="terminology">local countable weight</dfn> (or be <dfn class="terminology">first-countable</dfn>) if there exists a countable local basis at every point of the space.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-14-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.13"><a href="#section-metric-14" title="Copy heading and permalink for Definition 5.13" aria-label="Copy heading and permalink for Definition 5.13">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-15"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.14</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-15-1">Every space of countable weight has local countable weight.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-15-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.14"><a href="#section-metric-15" title="Copy heading and permalink for Proposition 5.14" aria-label="Copy heading and permalink for Proposition 5.14">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-16"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.15</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-16-1">Every metrizable space has local countable weight<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-16-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.15"><a href="#section-metric-16" title="Copy heading and permalink for Proposition 5.15" aria-label="Copy heading and permalink for Proposition 5.15">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-17"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.16</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-17-1">Let <span class="process-math">\(X\)</span> be metrizable. Then <span class="process-math">\(X\)</span> has countable weight if and only if it has countable density.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-17-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.16"><a href="#section-metric-17" title="Copy heading and permalink for Theorem 5.16" aria-label="Copy heading and permalink for Theorem 5.16">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-18"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.17</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-18-1">Every space <span class="process-math">\(\mb R^n\)</span> with the Euclidean topology has countable weight and density.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-18-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.17"><a href="#section-metric-18" title="Copy heading and permalink for Proposition 5.17" aria-label="Copy heading and permalink for Proposition 5.17">🔗</a></div></article><div class="para" id="section-metric-19">FALL 2022 note: we will not cover the below topics.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="theorem theorem-like" id="nonseparable-metric"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.18</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="nonseparable-metric-1">For <span class="process-math">\(\vec x,\vec y\in\mb R^2\text{,}\)</span> let <span class="process-math">\(d(\vec x,\vec y)=1\)</span> if <span class="process-math">\(\vec x(1)\not=\vec y(1)\text{,}\)</span> and <span class="process-math">\(d(\vec x,\vec y)=|\vec y(0)-\vec x(0)|\)</span> otherwise. Then <span class="process-math">\(d\)</span> is a metric generating a non-discrete topology on <span class="process-math">\(\mb R^2\)</span> with uncountable weight and uncountable density.<div class="autopermalink" data-description="Paragraph"><a href="#nonseparable-metric-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.18"><a href="#nonseparable-metric" title="Copy heading and permalink for Theorem 5.18" aria-label="Copy heading and permalink for Theorem 5.18">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-21"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.19</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-21-1">The subspace <span class="process-math">\(\setBuilder{\vec x}{\vec{x}(1)\in\setList{0,1}}\)</span> of the space defined in <a href="section-metric.html#nonseparable-metric" class="xref" data-knowl="./knowl/xref/nonseparable-metric.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 5.18">Theorem 5.18</a> is homeomorphic to the subspace <span class="process-math">\((0,1)\cup(2,3)\)</span> of the Euclidean line.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-21-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.19"><a href="#section-metric-21" title="Copy heading and permalink for Theorem 5.19" aria-label="Copy heading and permalink for Theorem 5.19">🔗</a></div></article><article class="definition definition-like" id="section-metric-22"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.20</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-22-1">A point <span class="process-math">\(x\)</span> is called a <dfn class="terminology">sequential limit point</dfn> of a set <span class="process-math">\(A\)</span> iff there exists a countable subset <span class="process-math">\(B\subseteq A\setminus\setList{x}\)</span> such that every neighborhood of <span class="process-math">\(x\)</span> contains all but finitely many points of <span class="process-math">\(B\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-22-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.20"><a href="#section-metric-22" title="Copy heading and permalink for Definition 5.20" aria-label="Copy heading and permalink for Definition 5.20">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-23"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.21</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-23-1">Every sequential limit point of a set is a limit point of that set.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-23-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.21"><a href="#section-metric-23" title="Copy heading and permalink for Proposition 5.21" aria-label="Copy heading and permalink for Proposition 5.21">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-24"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.22</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-24-1">Let <span class="process-math">\(X\)</span> have local countable weight. Then <span class="process-math">\(x\)</span> is a limit point of a set if and only if <span class="process-math">\(x\)</span> is a sequental limit point of that set.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-24-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.22"><a href="#section-metric-24" title="Copy heading and permalink for Theorem 5.22" aria-label="Copy heading and permalink for Theorem 5.22">🔗</a></div></article><article class="definition definition-like" id="section-metric-25"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.23</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-25-1">A <dfn class="terminology">Cauchy sequence</dfn> is a countably infinte set <span class="process-math">\(A\)</span> such that for all <span class="process-math">\(\epsilon\gt0\text{,}\)</span> the set <span class="process-math">\(\setBuilder{x\in A}{\exists y\in A(d(x,y)\geq\epsilon)}\)</span> is finite.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-25-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.23"><a href="#section-metric-25" title="Copy heading and permalink for Definition 5.23" aria-label="Copy heading and permalink for Definition 5.23">🔗</a></div></article><article class="definition definition-like" id="section-metric-26"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.24</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-26-1">A <dfn class="terminology">complete metric</dfn> is a metric such that every Cauchy sequence has a sequential limit point.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-26-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="section-metric-26-2">A topology that can be generated by a complete metric is said to be <dfn class="terminology">completely metrizable</dfn>.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-26-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 5.24"><a href="#section-metric-26" title="Copy heading and permalink for Definition 5.24" aria-label="Copy heading and permalink for Definition 5.24">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-27"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.25</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-27-1">Every Euclidean space is completely metrizable.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-27-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.25"><a href="#section-metric-27" title="Copy heading and permalink for Proposition 5.25" aria-label="Copy heading and permalink for Proposition 5.25">🔗</a></div></article><article class="proposition theorem-like" id="section-metric-28"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.26</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-28-1">Let <span class="process-math">\(d:X\to[0,\infty)\)</span> be a metric and <span class="process-math">\(Y\subseteq X\text{.}\)</span> Then <span class="process-math">\(d\)</span> restricted to <span class="process-math">\(Y\)</span> generates the subspace topology on <span class="process-math">\(Y\text{.}\)</span> (Therefore, every subspace of a metrizable space is metrizable.)<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-28-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 5.26"><a href="#section-metric-28" title="Copy heading and permalink for Proposition 5.26" aria-label="Copy heading and permalink for Proposition 5.26">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-29"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.27</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-29-1">The subspace <span class="process-math">\((0,1)\)</span> of the Euclidean line is completely metrizable, but not by the topology inherited from <span class="process-math">\(\mb R\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-29-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.27"><a href="#section-metric-29" title="Copy heading and permalink for Theorem 5.27" aria-label="Copy heading and permalink for Theorem 5.27">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-30"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.28</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-30-1">The subspace <span class="process-math">\(\mb Q\)</span> of the Euclidean line is metrizable, but not completely metrizable.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-30-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.28"><a href="#section-metric-30" title="Copy heading and permalink for Theorem 5.28" aria-label="Copy heading and permalink for Theorem 5.28">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-31"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.29</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-31-1">The subspace <span class="process-math">\(\mb R\setminus\mb Q\)</span> of the Euclidean line is completely metrizable, but not by the topology inherited from <span class="process-math">\(\mb R\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-metric-31-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.29"><a href="#section-metric-31" title="Copy heading and permalink for Theorem 5.29" aria-label="Copy heading and permalink for Theorem 5.29">🔗</a></div></article><article class="theorem theorem-like" id="section-metric-32"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.30</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-metric-32-1">Metrizable and completely metrizable are topological properties. That is, if <span class="process-math">\(X\)</span> and <span class="process-math">\(Y\)</span> are homeomorphic, then <span class="process-math">\(X\)</span> is (completely) metrizable if and only if <span class="process-math">\(Y\)</span> is too.<div class="autopermalink" data-description="Paragraph"><a href="#section-metric-32-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 5.30"><a href="#section-metric-32" title="Copy heading and permalink for Theorem 5.30" aria-label="Copy heading and permalink for Theorem 5.30">🔗</a></div></article><div class="autopermalink" data-description="Section 5: Metric Spaces"><a href="#section-metric" title="Copy heading and permalink for Section 5: Metric Spaces" aria-label="Copy heading and permalink for Section 5: Metric Spaces">🔗</a></div></section></div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="section-separation.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="section-compact.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+</div>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Topological Spaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "_static/pretext/js/lib"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="article">
+<script src="_static/pretext/js/lib/jquery.min.js"></script><script src="_static/pretext/js/lib/jquery.sticky.js"></script><script src="_static/pretext/js/lib/jquery.espy.min.js"></script><script src="_static/pretext/js/pretext.js"></script><script src="_static/pretext/js/pretext_add_on.js?x=1"></script><script src="_static/pretext/js/user_preferences.js"></script><!--** eBookCongig is necessary to configure interactive       **-->
+<!--** Runestone components to run locally in reader's browser **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.isInstructor = false;
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.readings = null;
+eBookConfig.activities = null;
+eBookConfig.downloadsEnabled = false;
+eBookConfig.allow_pairs = false;
+eBookConfig.enableScratchAC = false;
+eBookConfig.build_info = "";
+eBookConfig.python3 = null;
+eBookConfig.runestone_version = '7.9.10';
+eBookConfig.jobehost = '';
+eBookConfig.proxyuri_runs = '';
+eBookConfig.proxyuri_files = '';
+eBookConfig.enable_chatcodes =  false;
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.fea5c754ab3e056b.bundle.js"></script><script src="_static/prefix-723.3e6434f80549315a.bundle.js"></script><script src="_static/prefix-runestone.b37c97cbe7a5455b.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-723.3bccd435914aa0ff.css">
+<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.8141ae22fd347e48.css">
+<script src="_static/pretext/js/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/pretext_search.js"></script><script src="_static/pretext/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext article ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner"><div class="title-container">
+<h1 class="heading"><a href="intro-to-topology.html"><span class="title">Intro to Topology</span></a></h1>
+<p class="byline">Steven Clontz</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"><button id="light-dark-button" class="light-dark-button button" title="Dark Mode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span class="name">Dark Mode</span></button></span><span class="treebuttons"><a class="previous-button button" href="section-surfaces.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="intro-to-topology.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="section-basis-density.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\tuple}[1]{\langle #1 \rangle}
+\newcommand{\mb}{\mathbb}
+\newcommand{\mc}{\mathcal}
+\newcommand{\cl}{\operatorname{cl}}
+\renewcommand{\int}{\operatorname{int}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\bd}{\operatorname{bd}}
+\newcommand{\glb}{\operatorname{glb}}
+\newcommand{\lub}{\operatorname{lub}}
+\newcommand{\setBuilder}[2]{\left\{#1:#2\right\}}
+\newcommand{\setB}{\setBuilder}
+\newcommand{\setList}[1]{\left\{#1\right\}}
+\newcommand{\setL}{\setList}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth1 focused" data-preexpanded-levels="0" data-max-levels="1"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="intro-to-topology-2.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-abstract"><div class="toc-title-box"><a href="intro-to-topology-2.html#intro-to-topology-2-3" class="internal"><span class="title">Abstract</span></a></div></li>
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="front-colophon.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="intro-to-topology-2-5.html" class="internal"><span class="title">Preface</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="section-surfaces.html" class="internal"><span class="title">Motivation: Curves and Surfaces</span></a></div></li>
+<li class="toc-item toc-section active"><div class="toc-title-box"><a href="section-topological-spaces.html" class="internal"><span class="codenumber">1</span> <span class="title">Topological Spaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-basis-density.html" class="internal"><span class="codenumber">2</span> <span class="title">Basis, Density, and Size</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-continuity.html" class="internal"><span class="codenumber">3</span> <span class="title">Continuity &amp; Homeomorphisms</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-separation.html" class="internal"><span class="codenumber">4</span> <span class="title">Separation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-metric.html" class="internal"><span class="codenumber">5</span> <span class="title">Metric Spaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-compact.html" class="internal"><span class="codenumber">6</span> <span class="title">Compactness</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-connected.html" class="internal"><span class="codenumber">7</span> <span class="title">Connectedness</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-product.html" class="internal"><span class="codenumber">8</span> <span class="title">Product Spaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-quotient.html" class="internal"><span class="codenumber">9</span> <span class="title">Quotient Spaces</span></a></div></li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="intro-to-topology-13.html" class="internal"><span class="title">Back Matter</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-appendix"><div class="toc-title-box"><a href="assumed.html" class="internal"><span class="codenumber">A</span> <span class="title">Assumptions</span></a></div></li></ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="section-topological-spaces"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Topological Spaces</span>
+</h2>
+<article class="definition definition-like" id="section-topological-spaces-2"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-2-1">Let <span class="process-math">\(a,b\in\mb R\text{.}\)</span> The <dfn class="terminology">Euclidean open interval</dfn> from <span class="process-math">\(a\)</span> to <span class="process-math">\(b\)</span> is the set<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(a,b)=\setBuilder{x\in\mb R}{a\lt x\lt b}
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Definition 1.1"><a href="#section-topological-spaces-2" title="Copy heading and permalink for Definition 1.1" aria-label="Copy heading and permalink for Definition 1.1">🔗</a></div></article><article class="definition definition-like" id="limit-point-intro"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="limit-point-intro-1">Let <span class="process-math">\(x\in\mb R\)</span> and <span class="process-math">\(S\subseteq\mb R\text{.}\)</span> The point <span class="process-math">\(x\)</span> is a <dfn class="terminology">Euclidean limit point</dfn> of the set <span class="process-math">\(S\)</span> if and only if for every Euclidean open interval <span class="process-math">\((a,b)\)</span> containing <span class="process-math">\(x\text{,}\)</span> there is a point <span class="process-math">\(y\in S\)</span> such that <span class="process-math">\(x\not=y\)</span> and <span class="process-math">\(y\in(a,b)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#limit-point-intro-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.2"><a href="#limit-point-intro" title="Copy heading and permalink for Definition 1.2" aria-label="Copy heading and permalink for Definition 1.2">🔗</a></div></article><article class="exercise exercise-like" id="section-topological-spaces-4"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="introduction" id="section-topological-spaces-4-1"><div class="para" id="section-topological-spaces-4-1-1">Determine if each set has the number <span class="process-math">\(0\)</span> as a limit point.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div>
+<article class="task exercise-like" id="section-topological-spaces-4-2"><h4 class="heading"><span class="codenumber">(a)</span></h4>
+<div class="para" id="section-topological-spaces-4-2-1">
+<span class="process-math">\(\mb Z\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Task 1.3.a"><a href="#section-topological-spaces-4-2" title="Copy heading and permalink for Task 1.3.a" aria-label="Copy heading and permalink for Task 1.3.a">🔗</a></div></article><article class="task exercise-like" id="section-topological-spaces-4-3"><h4 class="heading"><span class="codenumber">(b)</span></h4>
+<div class="para" id="section-topological-spaces-4-3-1">
+<span class="process-math">\(\mb R\setminus\mb Z\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Task 1.3.b"><a href="#section-topological-spaces-4-3" title="Copy heading and permalink for Task 1.3.b" aria-label="Copy heading and permalink for Task 1.3.b">🔗</a></div></article><article class="task exercise-like" id="section-topological-spaces-4-4"><h4 class="heading"><span class="codenumber">(c)</span></h4>
+<div class="para" id="section-topological-spaces-4-4-1">
+<span class="process-math">\(\setBuilder{\frac{1}{n+1}}{n\in\omega}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-4-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Task 1.3.c"><a href="#section-topological-spaces-4-4" title="Copy heading and permalink for Task 1.3.c" aria-label="Copy heading and permalink for Task 1.3.c">🔗</a></div></article><article class="task exercise-like" id="section-topological-spaces-4-5"><h4 class="heading"><span class="codenumber">(d)</span></h4>
+<div class="para" id="section-topological-spaces-4-5-1">
+<span class="process-math">\(\mb Q\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-4-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Task 1.3.d"><a href="#section-topological-spaces-4-5" title="Copy heading and permalink for Task 1.3.d" aria-label="Copy heading and permalink for Task 1.3.d">🔗</a></div></article><article class="task exercise-like" id="section-topological-spaces-4-6"><h4 class="heading"><span class="codenumber">(e)</span></h4>
+<div class="para" id="section-topological-spaces-4-6-1">Any finite set <span class="process-math">\(F\subseteq\mb R\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-4-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Task 1.3.e"><a href="#section-topological-spaces-4-6" title="Copy heading and permalink for Task 1.3.e" aria-label="Copy heading and permalink for Task 1.3.e">🔗</a></div></article><div class="autopermalink" data-description="Checkpoint 1.3"><a href="#section-topological-spaces-4" title="Copy heading and permalink for Checkpoint 1.3" aria-label="Copy heading and permalink for Checkpoint 1.3">🔗</a></div></article><article class="definition definition-like" id="euclidean-open-sets"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="euclidean-open-sets-1">A subset <span class="process-math">\(U\subseteq\mb R\)</span> is called <dfn class="terminology">Euclidean open</dfn> if and only if for every point <span class="process-math">\(x\in U\text{,}\)</span> there exists a Euclidean open interval <span class="process-math">\((a,b)\)</span> such that <span class="process-math">\(x\in(a,b)\subseteq U\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#euclidean-open-sets-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.4"><a href="#euclidean-open-sets" title="Copy heading and permalink for Definition 1.4" aria-label="Copy heading and permalink for Definition 1.4">🔗</a></div></article><article class="exercise exercise-like" id="section-topological-spaces-6"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-6-1">Determine if each set is Euclidean open or not Euclidean open.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-6-2">
+<li id="section-topological-spaces-6-2-1">
+<div class="para" id="p-derived-section-topological-spaces-6-2-1"><span class="process-math">\(\displaystyle [\pi,42)\)</span></div>
+<div class="autopermalink" data-description="Item 1.5.1"><a href="#section-topological-spaces-6-2-1" title="Copy heading and permalink for Item 1.5.1" aria-label="Copy heading and permalink for Item 1.5.1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-6-2-2">
+<div class="para" id="p-derived-section-topological-spaces-6-2-2"><span class="process-math">\(\displaystyle (-3,-1)\cup(4,5.5)\)</span></div>
+<div class="autopermalink" data-description="Item 1.5.2"><a href="#section-topological-spaces-6-2-2" title="Copy heading and permalink for Item 1.5.2" aria-label="Copy heading and permalink for Item 1.5.2">🔗</a></div>
+</li>
+<li id="section-topological-spaces-6-2-3">
+<div class="para" id="p-derived-section-topological-spaces-6-2-3"><span class="process-math">\(\displaystyle \setBuilder{x}{2x+1&gt;5}\)</span></div>
+<div class="autopermalink" data-description="Item 1.5.3"><a href="#section-topological-spaces-6-2-3" title="Copy heading and permalink for Item 1.5.3" aria-label="Copy heading and permalink for Item 1.5.3">🔗</a></div>
+</li>
+<li id="section-topological-spaces-6-2-4">
+<div class="para" id="p-derived-section-topological-spaces-6-2-4"><span class="process-math">\(\displaystyle \mb Z\)</span></div>
+<div class="autopermalink" data-description="Item 1.5.4"><a href="#section-topological-spaces-6-2-4" title="Copy heading and permalink for Item 1.5.4" aria-label="Copy heading and permalink for Item 1.5.4">🔗</a></div>
+</li>
+<li id="section-topological-spaces-6-2-5">
+<div class="para" id="p-derived-section-topological-spaces-6-2-5"><span class="process-math">\(\displaystyle \mb R\setminus\mb Z\)</span></div>
+<div class="autopermalink" data-description="Item 1.5.5"><a href="#section-topological-spaces-6-2-5" title="Copy heading and permalink for Item 1.5.5" aria-label="Copy heading and permalink for Item 1.5.5">🔗</a></div>
+</li>
+<li id="section-topological-spaces-6-2-6">
+<div class="para" id="p-derived-section-topological-spaces-6-2-6"><span class="process-math">\(\displaystyle \mb Q\)</span></div>
+<div class="autopermalink" data-description="Item 1.5.6"><a href="#section-topological-spaces-6-2-6" title="Copy heading and permalink for Item 1.5.6" aria-label="Copy heading and permalink for Item 1.5.6">🔗</a></div>
+</li>
+<li id="section-topological-spaces-6-2-7">
+<div class="para" id="p-derived-section-topological-spaces-6-2-7">A finite set <span class="process-math">\(F\subseteq\mb R\)</span>
+</div>
+<div class="autopermalink" data-description="Item 1.5.7"><a href="#section-topological-spaces-6-2-7" title="Copy heading and permalink for Item 1.5.7" aria-label="Copy heading and permalink for Item 1.5.7">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Checkpoint 1.5"><a href="#section-topological-spaces-6" title="Copy heading and permalink for Checkpoint 1.5" aria-label="Copy heading and permalink for Checkpoint 1.5">🔗</a></div></article><article class="theorem theorem-like" id="section-topological-spaces-7"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-7-1">A subset <span class="process-math">\(U\subseteq\mb R\)</span> is Euclidean open if and only if there exists a collection of Euclidean open intervals <span class="process-math">\(\mc U\)</span> such that <span class="process-math">\(U=\bigcup\mc U\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 1.6"><a href="#section-topological-spaces-7" title="Copy heading and permalink for Theorem 1.6" aria-label="Copy heading and permalink for Theorem 1.6">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-8"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-8-1">Let <span class="process-math">\(x\in\mb R\)</span> and <span class="process-math">\(S\subseteq\mb R\text{.}\)</span> The point <span class="process-math">\(x\)</span> is a limit point of the set <span class="process-math">\(S\)</span> if and only if for every Euclidean open set <span class="process-math">\(U\)</span> containing <span class="process-math">\(x\text{,}\)</span> there is a point <span class="process-math">\(y\in S\)</span> such that <span class="process-math">\(x\not=y\)</span> and <span class="process-math">\(y\in U\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-8-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.7"><a href="#section-topological-spaces-8" title="Copy heading and permalink for Proposition 1.7" aria-label="Copy heading and permalink for Proposition 1.7">🔗</a></div></article><article class="theorem theorem-like" id="euclidean-topology-verification"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="euclidean-topology-verification-1">The Euclidean open subsets of <span class="process-math">\(\mb R\)</span> satisfy the following properties.<div class="autopermalink" data-description="Paragraph"><a href="#euclidean-topology-verification-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="euclidean-topology-verification-2">
+<li id="euclidean-topology-verification-2-1">
+<div class="para" id="p-derived-euclidean-topology-verification-2-1">
+<span class="process-math">\(\emptyset\)</span> and <span class="process-math">\(\mb R\)</span> are Euclidean open sets.</div>
+<div class="autopermalink" data-description="Item 1"><a href="#euclidean-topology-verification-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="euclidean-topology-verification-2-2">
+<div class="para" id="p-derived-euclidean-topology-verification-2-2">If <span class="process-math">\(\mc U\)</span> is a collection of Euclidean open sets, then <span class="process-math">\(\bigcup\mc U\)</span> is also a Euclidean open set.</div>
+<div class="autopermalink" data-description="Item 2"><a href="#euclidean-topology-verification-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="euclidean-topology-verification-2-3">
+<div class="para" id="p-derived-euclidean-topology-verification-2-3">If <span class="process-math">\(U,V\)</span> are Euclidean open sets, then <span class="process-math">\(U\cap V\)</span> is also a Euclidean open set.</div>
+<div class="autopermalink" data-description="Item 3"><a href="#euclidean-topology-verification-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Theorem 1.8"><a href="#euclidean-topology-verification" title="Copy heading and permalink for Theorem 1.8" aria-label="Copy heading and permalink for Theorem 1.8">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-10"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-10-1">Let <span class="process-math">\(X\)</span> be a set, and let <span class="process-math">\(\mc T\subseteq \mc P(X)\)</span> satisfy the following properties.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-10-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-10-2">
+<li id="section-topological-spaces-10-2-1">
+<div class="para" id="p-derived-section-topological-spaces-10-2-1"><span class="process-math">\(\emptyset,X\in\mc T\text{.}\)</span></div>
+<div class="autopermalink" data-description="Item 1"><a href="#section-topological-spaces-10-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-10-2-2">
+<div class="para" id="p-derived-section-topological-spaces-10-2-2">If <span class="process-math">\(\mc U\subseteq\mc T\text{,}\)</span> then <span class="process-math">\(\bigcup\mc U\in\mc T\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#section-topological-spaces-10-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="section-topological-spaces-10-2-3">
+<div class="para" id="p-derived-section-topological-spaces-10-2-3">If <span class="process-math">\(U,V\in\mc T\text{,}\)</span> then <span class="process-math">\(U\cap V\in\mc T\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#section-topological-spaces-10-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="para" id="section-topological-spaces-10-3">Then <span class="process-math">\(\mc T\)</span> is called a <dfn class="terminology">topology</dfn> on <span class="process-math">\(X\text{,}\)</span> the pair <span class="process-math">\(\tuple{X,\mc T}\)</span> is called a <dfn class="terminology">topological space</dfn>, and elements <span class="process-math">\(U\in\mc T\)</span> are called <dfn class="terminology">open sets</dfn> of the space. (Usually <span class="process-math">\(\tuple{X,\mc T}\)</span> is abbreviated to just <span class="process-math">\(X\)</span> when the topology is known from context.)<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-10-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.9"><a href="#section-topological-spaces-10" title="Copy heading and permalink for Definition 1.9" aria-label="Copy heading and permalink for Definition 1.9">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-11"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.10</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-11-1">Let <span class="process-math">\(\mc T\subseteq\mc P(\mb R)\)</span> be the collection of Euclidean open subsets of <span class="process-math">\(\mb R\)</span> defined by <a href="section-topological-spaces.html#euclidean-open-sets" class="xref" data-knowl="./knowl/xref/euclidean-open-sets.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 1.4">Definition 1.4</a>. Then by <a href="section-topological-spaces.html#euclidean-topology-verification" class="xref" data-knowl="./knowl/xref/euclidean-topology-verification.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 1.8">Theorem 1.8</a>, <span class="process-math">\(\mc T\)</span> is a valid topology for <span class="process-math">\(\mb R\)</span> called the <dfn class="terminology">Euclidean topology</dfn>.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-11-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.10"><a href="#section-topological-spaces-11" title="Copy heading and permalink for Definition 1.10" aria-label="Copy heading and permalink for Definition 1.10">🔗</a></div></article><article class="theorem theorem-like" id="section-topological-spaces-12"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.11</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-12-1">Let <span class="process-math">\(X\)</span> be any set. Then the following sets are topologies on <span class="process-math">\(X\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-12-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-12-2">
+<li id="section-topological-spaces-12-2-1">
+<div class="para" id="p-derived-section-topological-spaces-12-2-1">
+<span class="process-math">\(\mc T=\mc P(X)\)</span> is called the <dfn class="terminology">discrete topology</dfn>.</div>
+<div class="autopermalink" data-description="Item 1"><a href="#section-topological-spaces-12-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-12-2-2">
+<div class="para" id="p-derived-section-topological-spaces-12-2-2">
+<span class="process-math">\(\mc T=\{\emptyset,X\}\)</span> is called the <dfn class="terminology">indiscrete topology</dfn>.</div>
+<div class="autopermalink" data-description="Item 2"><a href="#section-topological-spaces-12-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Theorem 1.11"><a href="#section-topological-spaces-12" title="Copy heading and permalink for Theorem 1.11" aria-label="Copy heading and permalink for Theorem 1.11">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-13"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.12</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-13-1">Let <span class="process-math">\(\mc T\)</span> be a topology, and let <span class="process-math">\(\mc U\subseteq\mc T\)</span> be finite. Then <span class="process-math">\(\bigcap\mc U\in\mc T\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-13-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.12"><a href="#section-topological-spaces-13" title="Copy heading and permalink for Proposition 1.12" aria-label="Copy heading and permalink for Proposition 1.12">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-14"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-14-1">Let <span class="process-math">\(\mc T\)</span> be the Euclidean topology. There exists a collection <span class="process-math">\(\mc U=\{U_n:n\in\omega\}\)</span> such that <span class="process-math">\(\bigcap\mc U\not\in\mc T\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-14-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.13"><a href="#section-topological-spaces-14" title="Copy heading and permalink for Proposition 1.13" aria-label="Copy heading and permalink for Proposition 1.13">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-15"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.14</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-15-1">Let <span class="process-math">\(a,b\in\mb R\cup\setList{-\infty,\infty}\text{.}\)</span> The following are called <dfn class="terminology">intervals</dfn> of real numbers.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-15-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(a,b)=\setBuilder{x\in\mb R}{a\lt x\lt b}
+\end{equation*}
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+[a,b)=\setBuilder{x\in\mb R}{a\leq x\lt b}
+\end{equation*}
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(a,b]=\setBuilder{x\in\mb R}{a\lt x\leq b}
+\end{equation*}
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+[a,b]=\setBuilder{x\in\mb R}{a\leq x\leq b}
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Definition 1.14"><a href="#section-topological-spaces-15" title="Copy heading and permalink for Definition 1.14" aria-label="Copy heading and permalink for Definition 1.14">🔗</a></div></article><article class="exercise exercise-like" id="section-topological-spaces-16"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.15</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-16-1">Show that each of the following is an example of a topological space <span class="process-math">\(\tuple{X,\mc T}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-16-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-16-2">
+<li id="section-topological-spaces-16-2-1">
+<div class="para" id="p-derived-section-topological-spaces-16-2-1">Let <span class="process-math">\(X=\mb R\)</span> and <span class="process-math">\(\mc T=\setBuilder{(x,\infty)}{x\in\mb R}
+\cup\setBuilder{[x,\infty)}{x\in\mb R}\cup\setList{\emptyset,\mb R}
+\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 1.15.1"><a href="#section-topological-spaces-16-2-1" title="Copy heading and permalink for Item 1.15.1" aria-label="Copy heading and permalink for Item 1.15.1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-16-2-2">
+<div class="para" id="p-derived-section-topological-spaces-16-2-2">Let <span class="process-math">\(X=\mb R\)</span> and <span class="process-math">\(\mc T=\setBuilder{(x,y)}{
+x,y\in\mb R\cup\setList{-\infty,\infty} \text{ and }x\lt 0\lt y
+}\cup\setList{\emptyset}
+\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 1.15.2"><a href="#section-topological-spaces-16-2-2" title="Copy heading and permalink for Item 1.15.2" aria-label="Copy heading and permalink for Item 1.15.2">🔗</a></div>
+</li>
+<li id="section-topological-spaces-16-2-3">
+<div class="para" id="p-derived-section-topological-spaces-16-2-3">Let <span class="process-math">\(X=\mb R\)</span> and <span class="process-math">\(U\in\mc T\)</span> if for each <span class="process-math">\(x\in U\text{,}\)</span> there exists <span class="process-math">\(a,b\in\mb R\)</span> such that <span class="process-math">\(x\in[a,b)\subseteq U\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 1.15.3"><a href="#section-topological-spaces-16-2-3" title="Copy heading and permalink for Item 1.15.3" aria-label="Copy heading and permalink for Item 1.15.3">🔗</a></div>
+</li>
+<li id="section-topological-spaces-16-2-4">
+<div class="para" id="p-derived-section-topological-spaces-16-2-4">Let <span class="process-math">\(X=\setList{0,1}\)</span> and <span class="process-math">\(\mc T=\setList{\emptyset,\setList{0},X}\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 1.15.4"><a href="#section-topological-spaces-16-2-4" title="Copy heading and permalink for Item 1.15.4" aria-label="Copy heading and permalink for Item 1.15.4">🔗</a></div>
+</li>
+<li id="section-topological-spaces-16-2-5">
+<div class="para" id="p-derived-section-topological-spaces-16-2-5">Let <span class="process-math">\(X=\mb Z\text{,}\)</span> <span class="process-math">\(E=\setBuilder{n\in\mb Z}{n\text{ is even}}\text{,}\)</span> <span class="process-math">\(D=\setBuilder{n\in\mb Z}{n\text{ is odd}}\text{,}\)</span> and <span class="process-math">\(\mc T=\setList{\emptyset,E,D,X}\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Item 1.15.5"><a href="#section-topological-spaces-16-2-5" title="Copy heading and permalink for Item 1.15.5" aria-label="Copy heading and permalink for Item 1.15.5">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Checkpoint 1.15"><a href="#section-topological-spaces-16" title="Copy heading and permalink for Checkpoint 1.15" aria-label="Copy heading and permalink for Checkpoint 1.15">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-17"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.16</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-17-1">Let <span class="process-math">\(\tuple{X,\mc T}\)</span> be a topological space and let <span class="process-math">\(x\in X\text{.}\)</span> The set <span class="process-math">\(N\subseteq X\)</span> is called a <dfn class="terminology">neighborhood</dfn> of <span class="process-math">\(x\)</span> if and only if there exists an open set <span class="process-math">\(U\in\mc T\)</span> such that <span class="process-math">\(x\in U\subseteq N\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-17-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.16"><a href="#section-topological-spaces-17" title="Copy heading and permalink for Definition 1.16" aria-label="Copy heading and permalink for Definition 1.16">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-18"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.17</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-18-1">A subset <span class="process-math">\(U\)</span> of a topological space <span class="process-math">\(X\)</span> is open if and only if <span class="process-math">\(U\)</span> is a neighborhood of every point it contains.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-18-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.17"><a href="#section-topological-spaces-18" title="Copy heading and permalink for Proposition 1.17" aria-label="Copy heading and permalink for Proposition 1.17">🔗</a></div></article><article class="definition definition-like" id="limit-point"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.18</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="limit-point-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. The point <span class="process-math">\(x\)</span> is a <dfn class="terminology">limit point</dfn> of the set <span class="process-math">\(S\)</span> if and only if for every neighborhood of <span class="process-math">\(U\)</span> of <span class="process-math">\(x\text{,}\)</span> there is a point <span class="process-math">\(y\in S\)</span> such that <span class="process-math">\(x\not=y\)</span> and <span class="process-math">\(y\in U\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#limit-point-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.18"><a href="#limit-point" title="Copy heading and permalink for Definition 1.18" aria-label="Copy heading and permalink for Definition 1.18">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-20"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.19</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-20-1">The point <span class="process-math">\(x\in\mb R\)</span> is a limit point of <span class="process-math">\(S\subseteq \mb R\)</span> with the Euclidean topology according to <a href="section-topological-spaces.html#limit-point-intro" class="xref" data-knowl="./knowl/xref/limit-point-intro.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 1.2">Definition 1.2</a> if and only if it is a Euclidean limit point according to <a href="section-topological-spaces.html#limit-point" class="xref" data-knowl="./knowl/xref/limit-point.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 1.18">Definition 1.18</a>.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-20-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.19"><a href="#section-topological-spaces-20" title="Copy heading and permalink for Proposition 1.19" aria-label="Copy heading and permalink for Proposition 1.19">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-21"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.20</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-21-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. Then <span class="process-math">\(S'\)</span> is the set of all limit points of <span class="process-math">\(S\text{,}\)</span> called the <dfn class="terminology">derived set</dfn> of <span class="process-math">\(S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-21-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.20"><a href="#section-topological-spaces-21" title="Copy heading and permalink for Definition 1.20" aria-label="Copy heading and permalink for Definition 1.20">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-22"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.21</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-22-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. Then <span class="process-math">\(\cl S=S\cup S'\)</span> is called the <dfn class="terminology">closure</dfn> of <span class="process-math">\(S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-22-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.21"><a href="#section-topological-spaces-22" title="Copy heading and permalink for Definition 1.21" aria-label="Copy heading and permalink for Definition 1.21">🔗</a></div></article><article class="exercise exercise-like" id="section-topological-spaces-23"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.22</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-23-1">Calculate <span class="process-math">\(\cl S\)</span> for each of the following examples.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-23-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-23-2">
+<li id="section-topological-spaces-23-2-1">
+<div class="para" id="p-derived-section-topological-spaces-23-2-1">
+<span class="process-math">\(S=(-1,1)\subseteq\mb R\)</span> where <span class="process-math">\(\mb R\)</span> has the Euclidean topology.</div>
+<div class="autopermalink" data-description="Item 1.22.1"><a href="#section-topological-spaces-23-2-1" title="Copy heading and permalink for Item 1.22.1" aria-label="Copy heading and permalink for Item 1.22.1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-23-2-2">
+<div class="para" id="p-derived-section-topological-spaces-23-2-2">
+<span class="process-math">\(S=(-1,1)\subseteq\mb R\)</span> where <span class="process-math">\(\mb R\)</span> has the discrete topology.</div>
+<div class="autopermalink" data-description="Item 1.22.2"><a href="#section-topological-spaces-23-2-2" title="Copy heading and permalink for Item 1.22.2" aria-label="Copy heading and permalink for Item 1.22.2">🔗</a></div>
+</li>
+<li id="section-topological-spaces-23-2-3">
+<div class="para" id="p-derived-section-topological-spaces-23-2-3">
+<span class="process-math">\(S=(-1,1)\subseteq\mb R\)</span> where <span class="process-math">\(\mb R\)</span> has the indiscrete topology.</div>
+<div class="autopermalink" data-description="Item 1.22.3"><a href="#section-topological-spaces-23-2-3" title="Copy heading and permalink for Item 1.22.3" aria-label="Copy heading and permalink for Item 1.22.3">🔗</a></div>
+</li>
+<li id="section-topological-spaces-23-2-4">
+<div class="para" id="p-derived-section-topological-spaces-23-2-4">
+<span class="process-math">\(S=\mb Z\subseteq\mb R\)</span> where <span class="process-math">\(\mb R\)</span> has the Euclidean topology.</div>
+<div class="autopermalink" data-description="Item 1.22.4"><a href="#section-topological-spaces-23-2-4" title="Copy heading and permalink for Item 1.22.4" aria-label="Copy heading and permalink for Item 1.22.4">🔗</a></div>
+</li>
+<li id="section-topological-spaces-23-2-5">
+<div class="para" id="p-derived-section-topological-spaces-23-2-5">
+<span class="process-math">\(S=\mb Q\subseteq\mb R\)</span> where <span class="process-math">\(\mb R\)</span> has the Euclidean topology.</div>
+<div class="autopermalink" data-description="Item 1.22.5"><a href="#section-topological-spaces-23-2-5" title="Copy heading and permalink for Item 1.22.5" aria-label="Copy heading and permalink for Item 1.22.5">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Checkpoint 1.22"><a href="#section-topological-spaces-23" title="Copy heading and permalink for Checkpoint 1.22" aria-label="Copy heading and permalink for Checkpoint 1.22">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-24"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.23</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-24-1">Let <span class="process-math">\(H\subseteq X\)</span> be a subset of a topological space. Then <span class="process-math">\(H\)</span> is called <dfn class="terminology">closed</dfn> if and only if <span class="process-math">\(H=\cl H\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-24-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.23"><a href="#section-topological-spaces-24" title="Copy heading and permalink for Definition 1.23" aria-label="Copy heading and permalink for Definition 1.23">🔗</a></div></article><article class="theorem theorem-like" id="section-topological-spaces-25"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.24</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-25-1">Let <span class="process-math">\(H\subseteq X\)</span> be a subset of a topological space. Then <span class="process-math">\(H\)</span> is closed if and only if the set <span class="process-math">\(X\setminus H\)</span> is open.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-25-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 1.24"><a href="#section-topological-spaces-25" title="Copy heading and permalink for Theorem 1.24" aria-label="Copy heading and permalink for Theorem 1.24">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-26"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.25</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-26-1">The closed subsets of a topological space <span class="process-math">\(X\)</span> satisfy the following properties.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-26-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-26-2">
+<li id="section-topological-spaces-26-2-1">
+<div class="para" id="p-derived-section-topological-spaces-26-2-1">
+<span class="process-math">\(\emptyset\)</span> and <span class="process-math">\(X\)</span> are closed sets.</div>
+<div class="autopermalink" data-description="Item 1"><a href="#section-topological-spaces-26-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-26-2-2">
+<div class="para" id="p-derived-section-topological-spaces-26-2-2">If <span class="process-math">\(\mc H\)</span> is a collection of closed sets, then <span class="process-math">\(\bigcap\mc H\)</span> is also a closed set.</div>
+<div class="autopermalink" data-description="Item 2"><a href="#section-topological-spaces-26-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="section-topological-spaces-26-2-3">
+<div class="para" id="p-derived-section-topological-spaces-26-2-3">If <span class="process-math">\(H,L\)</span> are closed sets, then <span class="process-math">\(H\cup L\)</span> is a closed set.</div>
+<div class="autopermalink" data-description="Item 3"><a href="#section-topological-spaces-26-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Proposition 1.25"><a href="#section-topological-spaces-26" title="Copy heading and permalink for Proposition 1.25" aria-label="Copy heading and permalink for Proposition 1.25">🔗</a></div></article><article class="theorem theorem-like" id="section-topological-spaces-27"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.26</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-27-1">(This space intentionally left blank to not mess up numbering. TODO: delete this after fall 2022.)<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-27-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 1.26"><a href="#section-topological-spaces-27" title="Copy heading and permalink for Theorem 1.26" aria-label="Copy heading and permalink for Theorem 1.26">🔗</a></div></article><article class="definition definition-like" id="boundary-point"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.27</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="boundary-point-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. The point <span class="process-math">\(x\)</span> is a <dfn class="terminology">boundary point</dfn> of the set <span class="process-math">\(S\)</span> if and only if for every neighborhood of <span class="process-math">\(U\)</span> of <span class="process-math">\(x\text{,}\)</span> both <span class="process-math">\(U\cap S\)</span> and <span class="process-math">\(U\setminus S\)</span> are non-empty.<div class="autopermalink" data-description="Paragraph"><a href="#boundary-point-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="boundary-point-2">Let <span class="process-math">\(\bd S\)</span> collect all the boundary points of <span class="process-math">\(S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#boundary-point-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.27"><a href="#boundary-point" title="Copy heading and permalink for Definition 1.27" aria-label="Copy heading and permalink for Definition 1.27">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-29"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.28</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-29-1">Let <span class="process-math">\(a,b\in\mb R\text{.}\)</span> Then <span class="process-math">\(\bd (a,b)=\bd (a,b]=\bd [a,b)=\bd [a,b]=\{a,b\}\)</span> with respect to the Eudlidean topology.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-29-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.28"><a href="#section-topological-spaces-29" title="Copy heading and permalink for Proposition 1.28" aria-label="Copy heading and permalink for Proposition 1.28">🔗</a></div></article><article class="definition definition-like" id="interior-point"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.29</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="interior-point-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. The point <span class="process-math">\(x\)</span> is a <dfn class="terminology">interior point</dfn> of the set <span class="process-math">\(S\)</span> if and only if there exists a neighborhood <span class="process-math">\(U\)</span> of <span class="process-math">\(x\)</span> such that <span class="process-math">\(x\in U\subseteq S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#interior-point-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="interior-point-2">Let <span class="process-math">\(\int S\)</span> collect all the interior points of <span class="process-math">\(S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#interior-point-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.29"><a href="#interior-point" title="Copy heading and permalink for Definition 1.29" aria-label="Copy heading and permalink for Definition 1.29">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-31"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.30</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-31-1">Let <span class="process-math">\(U\subseteq X\)</span> be a subset of a topological space. Then <span class="process-math">\(U\)</span> is open if and only if <span class="process-math">\(U=\int U\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-31-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.30"><a href="#section-topological-spaces-31" title="Copy heading and permalink for Proposition 1.30" aria-label="Copy heading and permalink for Proposition 1.30">🔗</a></div></article><article class="definition definition-like" id="exterior-point"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.31</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="exterior-point-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. The point <span class="process-math">\(x\)</span> is a <dfn class="terminology">exterior point</dfn> of the set <span class="process-math">\(S\)</span> if and only if there exists a neighborhood <span class="process-math">\(U\)</span> of <span class="process-math">\(x\)</span> such that <span class="process-math">\(x\in U\subseteq X\setminus S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#exterior-point-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="exterior-point-2">Let <span class="process-math">\(\ext S\)</span> collect all the exterior points of <span class="process-math">\(S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#exterior-point-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.31"><a href="#exterior-point" title="Copy heading and permalink for Definition 1.31" aria-label="Copy heading and permalink for Definition 1.31">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-33"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.32</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-33-1">A <dfn class="terminology">partition</dfn> of a set <span class="process-math">\(X\)</span> is a collection <span class="process-math">\(\mc P\)</span> such that <span class="process-math">\(X=\bigcup\mc P\)</span> and <span class="process-math">\(A\cap B=\emptyset\)</span> for all <span class="process-math">\(A,B\in\mc P\)</span> where <span class="process-math">\(A\not=B\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-33-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.32"><a href="#section-topological-spaces-33" title="Copy heading and permalink for Definition 1.32" aria-label="Copy heading and permalink for Definition 1.32">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-34"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.33</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-34-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. Then <span class="process-math">\(\setList{\int S,\bd S,\ext S}\)</span> is a partition of <span class="process-math">\(X\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-34-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.33"><a href="#section-topological-spaces-34" title="Copy heading and permalink for Proposition 1.33" aria-label="Copy heading and permalink for Proposition 1.33">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-35"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.34</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-35-1">Let <span class="process-math">\(S\subseteq X\)</span> be a subset of a topological space. Then <span class="process-math">\(\cl S=\int S\cup\bd S=S\cup\bd S\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-35-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.34"><a href="#section-topological-spaces-35" title="Copy heading and permalink for Proposition 1.34" aria-label="Copy heading and permalink for Proposition 1.34">🔗</a></div></article><article class="exercise exercise-like" id="section-topological-spaces-36"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.35</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-36-1">Let <span class="process-math">\(A\)</span> be a subset of a topological space <span class="process-math">\(X\text{.}\)</span> Prove or disprove the following.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-36-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-36-2">
+<li id="section-topological-spaces-36-2-1">
+<div class="para" id="p-derived-section-topological-spaces-36-2-1"><span class="process-math">\(\displaystyle \int\int A=\int A\)</span></div>
+<div class="autopermalink" data-description="Item 1.35.1"><a href="#section-topological-spaces-36-2-1" title="Copy heading and permalink for Item 1.35.1" aria-label="Copy heading and permalink for Item 1.35.1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-36-2-2">
+<div class="para" id="p-derived-section-topological-spaces-36-2-2"><span class="process-math">\(\displaystyle \int\cl A=\int A\)</span></div>
+<div class="autopermalink" data-description="Item 1.35.2"><a href="#section-topological-spaces-36-2-2" title="Copy heading and permalink for Item 1.35.2" aria-label="Copy heading and permalink for Item 1.35.2">🔗</a></div>
+</li>
+<li id="section-topological-spaces-36-2-3">
+<div class="para" id="p-derived-section-topological-spaces-36-2-3"><span class="process-math">\(\displaystyle \bd\bd A=\bd A\)</span></div>
+<div class="autopermalink" data-description="Item 1.35.3"><a href="#section-topological-spaces-36-2-3" title="Copy heading and permalink for Item 1.35.3" aria-label="Copy heading and permalink for Item 1.35.3">🔗</a></div>
+</li>
+<li id="section-topological-spaces-36-2-4">
+<div class="para" id="p-derived-section-topological-spaces-36-2-4"><span class="process-math">\(\displaystyle \ext\ext A=\int A\)</span></div>
+<div class="autopermalink" data-description="Item 1.35.4"><a href="#section-topological-spaces-36-2-4" title="Copy heading and permalink for Item 1.35.4" aria-label="Copy heading and permalink for Item 1.35.4">🔗</a></div>
+</li>
+<li id="section-topological-spaces-36-2-5">
+<div class="para" id="p-derived-section-topological-spaces-36-2-5"><span class="process-math">\(\displaystyle \int\ext A=\ext A\)</span></div>
+<div class="autopermalink" data-description="Item 1.35.5"><a href="#section-topological-spaces-36-2-5" title="Copy heading and permalink for Item 1.35.5" aria-label="Copy heading and permalink for Item 1.35.5">🔗</a></div>
+</li>
+<li id="section-topological-spaces-36-2-6">
+<div class="para" id="p-derived-section-topological-spaces-36-2-6"><span class="process-math">\(\displaystyle \int\bd A=\emptyset\)</span></div>
+<div class="autopermalink" data-description="Item 1.35.6"><a href="#section-topological-spaces-36-2-6" title="Copy heading and permalink for Item 1.35.6" aria-label="Copy heading and permalink for Item 1.35.6">🔗</a></div>
+</li>
+<li id="section-topological-spaces-36-2-7">
+<div class="para" id="p-derived-section-topological-spaces-36-2-7"><span class="process-math">\(\displaystyle \cl\ext A=X\setminus\int A\)</span></div>
+<div class="autopermalink" data-description="Item 1.35.7"><a href="#section-topological-spaces-36-2-7" title="Copy heading and permalink for Item 1.35.7" aria-label="Copy heading and permalink for Item 1.35.7">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Checkpoint 1.35"><a href="#section-topological-spaces-36" title="Copy heading and permalink for Checkpoint 1.35" aria-label="Copy heading and permalink for Checkpoint 1.35">🔗</a></div></article><article class="exercise exercise-like" id="section-topological-spaces-37"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.36</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-37-1">Let <span class="process-math">\(A,B\)</span> be subsets of a topological space <span class="process-math">\(X\text{.}\)</span> Prove or disprove the following.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-37-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="section-topological-spaces-37-2">
+<li id="section-topological-spaces-37-2-1">
+<div class="para" id="p-derived-section-topological-spaces-37-2-1"><span class="process-math">\(\displaystyle \int(A\cap B)=\int A\cap\int B\)</span></div>
+<div class="autopermalink" data-description="Item 1.36.1"><a href="#section-topological-spaces-37-2-1" title="Copy heading and permalink for Item 1.36.1" aria-label="Copy heading and permalink for Item 1.36.1">🔗</a></div>
+</li>
+<li id="section-topological-spaces-37-2-2">
+<div class="para" id="p-derived-section-topological-spaces-37-2-2"><span class="process-math">\(\displaystyle \int(A\cup B)=\int A\cup\int B\)</span></div>
+<div class="autopermalink" data-description="Item 1.36.2"><a href="#section-topological-spaces-37-2-2" title="Copy heading and permalink for Item 1.36.2" aria-label="Copy heading and permalink for Item 1.36.2">🔗</a></div>
+</li>
+<li id="section-topological-spaces-37-2-3">
+<div class="para" id="p-derived-section-topological-spaces-37-2-3"><span class="process-math">\(\displaystyle \bd(A\cap B)=\bd A\cap\bd B\)</span></div>
+<div class="autopermalink" data-description="Item 1.36.3"><a href="#section-topological-spaces-37-2-3" title="Copy heading and permalink for Item 1.36.3" aria-label="Copy heading and permalink for Item 1.36.3">🔗</a></div>
+</li>
+<li id="section-topological-spaces-37-2-4">
+<div class="para" id="p-derived-section-topological-spaces-37-2-4"><span class="process-math">\(\displaystyle \bd(A\cup B)=\bd A\cup\bd B\)</span></div>
+<div class="autopermalink" data-description="Item 1.36.4"><a href="#section-topological-spaces-37-2-4" title="Copy heading and permalink for Item 1.36.4" aria-label="Copy heading and permalink for Item 1.36.4">🔗</a></div>
+</li>
+<li id="section-topological-spaces-37-2-5">
+<div class="para" id="p-derived-section-topological-spaces-37-2-5"><span class="process-math">\(\displaystyle \cl(A\cap B)=\cl A\cap\cl B\)</span></div>
+<div class="autopermalink" data-description="Item 1.36.5"><a href="#section-topological-spaces-37-2-5" title="Copy heading and permalink for Item 1.36.5" aria-label="Copy heading and permalink for Item 1.36.5">🔗</a></div>
+</li>
+<li id="section-topological-spaces-37-2-6">
+<div class="para" id="p-derived-section-topological-spaces-37-2-6"><span class="process-math">\(\displaystyle \cl(A\cup B)=\cl A\cup\cl B\)</span></div>
+<div class="autopermalink" data-description="Item 1.36.6"><a href="#section-topological-spaces-37-2-6" title="Copy heading and permalink for Item 1.36.6" aria-label="Copy heading and permalink for Item 1.36.6">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Checkpoint 1.36"><a href="#section-topological-spaces-37" title="Copy heading and permalink for Checkpoint 1.36" aria-label="Copy heading and permalink for Checkpoint 1.36">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-38"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.37</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-38-1">Let <span class="process-math">\(Y\subseteq X\)</span> for a topological space <span class="process-math">\(\tuple{X,\mc T}\text{.}\)</span> Then the <dfn class="terminology">subspace topology</dfn> for <span class="process-math">\(Y\)</span> is given by <span class="process-math">\(\mc T_Y=\setBuilder{U\cap Y}{U\in\mc T}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-38-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.37"><a href="#section-topological-spaces-38" title="Copy heading and permalink for Definition 1.37" aria-label="Copy heading and permalink for Definition 1.37">🔗</a></div></article><article class="proposition theorem-like" id="section-topological-spaces-39"><h3 class="heading">
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.38</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-39-1">The subspace topology is a valid topology.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-39-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Proposition 1.38"><a href="#section-topological-spaces-39" title="Copy heading and permalink for Proposition 1.38" aria-label="Copy heading and permalink for Proposition 1.38">🔗</a></div></article><article class="definition definition-like" id="section-topological-spaces-40"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.39</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para logical" id="section-topological-spaces-40-1">
+<div class="para">The <dfn class="terminology">Cantor set</dfn> is the subset <span class="process-math">\(C\subseteq\mb R\)</span> defined by <span class="process-math">\(C=\bigcap_{n\in\omega} C_n\text{,}\)</span> where <span class="process-math">\(C_0=[0,1]\)</span> and</div>
+<div class="displaymath process-math">
+\begin{equation*}
+C_{n+1}=C_n\setminus\bigcup_{0\leq k\lt 3^n} 
+\left(\frac{3k+1}{3^{n+1}},\frac{3k+2}{3^{n+1}}\right).
+\end{equation*}
+</div>
+<div class="para">This set is usually considered as a closed subset of the Euclidean line, or as a subspace of the Euclidean line.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-40-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Definition 1.39"><a href="#section-topological-spaces-40" title="Copy heading and permalink for Definition 1.39" aria-label="Copy heading and permalink for Definition 1.39">🔗</a></div></article><article class="theorem theorem-like" id="section-topological-spaces-41"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.40</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-41-1">The interior of the Cantor Set is empty.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-41-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 1.40"><a href="#section-topological-spaces-41" title="Copy heading and permalink for Theorem 1.40" aria-label="Copy heading and permalink for Theorem 1.40">🔗</a></div></article><article class="theorem theorem-like" id="section-topological-spaces-42"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.41</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="section-topological-spaces-42-1">The Cantor Set is uncountable.<div class="autopermalink" data-description="Paragraph"><a href="#section-topological-spaces-42-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Theorem 1.41"><a href="#section-topological-spaces-42" title="Copy heading and permalink for Theorem 1.41" aria-label="Copy heading and permalink for Theorem 1.41">🔗</a></div></article><div class="autopermalink" data-description="Section 1: Topological Spaces"><a href="#section-topological-spaces" title="Copy heading and permalink for Section 1: Topological Spaces" aria-label="Copy heading and permalink for Section 1: Topological Spaces">🔗</a></div></section></div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="section-surfaces.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="section-basis-density.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+</div>
+</body>
+</html>
